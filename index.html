@@ -1353,19 +1353,22 @@ body: new FormData(this),
 },
 );
 if (!res.ok) throw new Error();
+btn.textContent = "Wysłano!";
+const orderType = this.elements.order_type.value;
+this.reset();
+// Redirect once GA confirms the event, or after a timeout without consent / when GA is slow
+let redirected = false;
+const goToThanks = () => {
+if (redirected) return;
+redirected = true;
+window.location.href = "dziekujemy.html";
+};
 track("generate_lead", {
 form_name: "kontakt",
-order_type: this.elements.order_type.value,
+order_type: orderType,
+event_callback: goToThanks,
 });
-btn.textContent = "Wysłano!";
-msg.textContent = "Dziękuję! Odpiszę najszybciej jak to możliwe.";
-msg.className = "form-msg success";
-this.reset();
-btn.disabled = true;
-setTimeout(() => {
-btn.textContent = "Wyślij zapytanie";
-msg.className = "form-msg";
-}, 5000);
+setTimeout(goToThanks, 1200);
 } catch {
 btn.textContent = "Wyślij zapytanie";
 btn.disabled = false;
