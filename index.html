@@ -1434,25 +1434,47 @@ if (Math.abs(diff) > 50) diff > 0 ? next() : prev();
 const KEY = "tnd_consent";
 const banner = document.getElementById("cookieBanner");
 function loadGA() {
+if (window.gtag) return;
+// gtag is defined right away so events fired before the script loads are queued in dataLayer
+window.dataLayer = window.dataLayer || [];
+window.gtag = function () {
+dataLayer.push(arguments);
+};
+gtag("js", new Date());
+gtag("config", "G-9B9Z6LRLRN");
 const inject = () => {
-if (document.getElementById("ga-script")) return;
 const s = document.createElement("script");
 s.id = "ga-script";
 s.async = true;
 s.src = "https://www.googletagmanager.com/gtag/js?id=G-9B9Z6LRLRN";
 document.head.appendChild(s);
-window.dataLayer = window.dataLayer || [];
-function gtag() {
-dataLayer.push(arguments);
-}
-window.gtag = gtag;
-gtag("js", new Date());
-gtag("config", "G-9B9Z6LRLRN");
 };
 if ("requestIdleCallback" in window)
 requestIdleCallback(inject, { timeout: 3500 });
 else setTimeout(inject, 1);
 }
+// Sends a GA4 event only after the user accepted analytics cookies
+window.track = function (name, params) {
+if (localStorage.getItem(KEY) !== "accepted" || !window.gtag) return;
+gtag("event", name, params || {});
+};
+document.addEventListener("click", (e) => {
+const a = e.target.closest(
+'a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me/"]',
+);
+if (!a) return;
+const href = a.getAttribute("href");
+const name = href.startsWith("tel:")
+? "click_phone"
+: href.startsWith("mailto:")
+? "click_email"
+: "click_whatsapp";
+const area = a.closest("section, nav, footer, .mob-nav");
+track(name, {
+link_url: href,
+link_location: (area && (area.id || area.tagName.toLowerCase())) || "",
+});
+});
 function hideBanner() {
 banner.style.transform = "translateY(110%)";
 setTimeout(() => banner.remove(), 450);
