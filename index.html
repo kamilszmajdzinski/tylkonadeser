@@ -1353,6 +1353,10 @@ body: new FormData(this),
 },
 );
 if (!res.ok) throw new Error();
+track("generate_lead", {
+form_name: "kontakt",
+order_type: this.elements.order_type.value,
+});
 btn.textContent = "Wysłano!";
 msg.textContent = "Dziękuję! Odpiszę najszybciej jak to możliwe.";
 msg.className = "form-msg success";
