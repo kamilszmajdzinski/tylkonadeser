@@ -70,20 +70,16 @@ body { font-family:'Montserrat',sans-serif; background:var(--bg); color:var(--da
 nav {
   position:sticky; top:0; z-index:100;
   background:rgba(251,247,242,0.96); backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(225,104,80,0.08);
-  padding:0 52px; height:68px;
+  border-bottom:1px solid rgba(58,34,24,0.07);
+  padding:0 max(24px, calc((100% - 1160px) / 2)); height:68px;
   display:flex; align-items:center; justify-content:space-between;
-  box-shadow:0 4px 32px rgba(58,34,24,0.05);
 }
-.nav-brand { display:flex; align-items:center; gap:10px; text-decoration:none; }
-.nav-wordmark strong {
-  display:block; font-family:'Playfair Display',serif;
-  font-size:14px; font-weight:500; letter-spacing:0.05em;
-  text-transform:uppercase; color:var(--primary);
-}
-.nav-wordmark span {
-  display:block; font-size:9px; letter-spacing:0.2em;
-  text-transform:uppercase; font-weight:500; color:var(--muted);
+.nav-brand { display:block; line-height:0; }
+.nav-logo {
+  display:block; width:100px; aspect-ratio:1200 / 466;
+  background-color:var(--primary);
+  -webkit-mask:url("uploads/webp/logotyp.webp") center / contain no-repeat;
+  mask:url("uploads/webp/logotyp.webp") center / contain no-repeat;
 }
 .nav-back {
   font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
@@ -156,11 +152,8 @@ footer {
 <body>
 
 <nav>
-  <a href="index.html" class="nav-brand">
-    <div class="nav-wordmark">
-      <strong>Tylko na Deser</strong>
-      <span>domowa pracownia cukiernicza</span>
-    </div>
+  <a href="index.html" class="nav-brand" aria-label="Tylko na Deser – strona główna">
+    <span class="nav-logo" aria-hidden="true"></span>
   </a>
   <a href="index.html" class="nav-back">← Wróć do strony</a>
 </nav>
@@ -201,41 +194,41 @@ footer {
   <h2>3. Podstawa prawna przetwarzania</h2>
   <p>Podstawą prawną przetwarzania Twoich danych jest:</p>
   <ul>
-    <li><strong>Art. 6 ust. 1 lit. a RODO</strong> — zgoda wyrażona poprzez zaznaczenie checkboxa w formularzu kontaktowym,</li>
-    <li><strong>Art. 6 ust. 1 lit. b RODO</strong> — niezbędność do podjęcia działań przed zawarciem umowy (wycena zamówienia).</li>
+    <li><strong>Art. 6 ust. 1 lit. a RODO</strong> - zgoda wyrażona poprzez zaznaczenie checkboxa w formularzu kontaktowym,</li>
+    <li><strong>Art. 6 ust. 1 lit. b RODO</strong> - niezbędność do podjęcia działań przed zawarciem umowy (wycena zamówienia).</li>
   </ul>
 
   <h2>4. Jak długo przechowujemy dane?</h2>
-  <p>Dane osobowe są przechowywane przez okres niezbędny do obsługi zapytania, a następnie usuwane — nie dłużej niż <strong>12 miesięcy</strong> od ostatniego kontaktu, chyba że przepisy prawa wymagają dłuższego przechowywania (np. dokumentacja rachunkowa).</p>
+  <p>Dane osobowe są przechowywane przez okres niezbędny do obsługi zapytania, a następnie usuwane - nie dłużej niż <strong>12 miesięcy</strong> od ostatniego kontaktu, chyba że przepisy prawa wymagają dłuższego przechowywania (np. dokumentacja rachunkowa).</p>
 
   <h2>5. Komu przekazujemy dane?</h2>
   <p>Dane mogą być przekazywane wyłącznie podmiotom przetwarzającym dane w naszym imieniu, w tym:</p>
   <ul>
-    <li><strong>FormSubmit.co</strong> — operator formularza kontaktowego, który przesyła wiadomość na adres e-mail administratora. Dane nie są przez nich przechowywane długoterminowo. Więcej: <a href="https://formsubmit.co/privacy" target="_blank" rel="noopener">formsubmit.co/privacy</a>.</li>
-    <li><strong>Google LLC</strong> — dostawca czcionek Google Fonts, który może rejestrować adres IP użytkownika w związku z ładowaniem zasobów. Więcej: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+    <li><strong>FormSubmit.co</strong> - operator formularza kontaktowego, który przesyła wiadomość na adres e-mail administratora. Dane nie są przez nich przechowywane długoterminowo. Więcej: <a href="https://formsubmit.co/privacy" target="_blank" rel="noopener">formsubmit.co/privacy</a>.</li>
+    <li><strong>Google LLC</strong> - dostawca czcionek Google Fonts, który może rejestrować adres IP użytkownika w związku z ładowaniem zasobów. Więcej: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
   </ul>
   <p>Nie sprzedajemy ani nie udostępniamy danych osobowych innym podmiotom w celach komercyjnych.</p>
 
   <h2>6. Twoje prawa</h2>
   <p>Na podstawie RODO przysługują Ci następujące prawa:</p>
   <ul>
-    <li><strong>Prawo dostępu</strong> — możesz zażądać informacji o tym, jakie dane przechowujemy,</li>
-    <li><strong>Prawo do sprostowania</strong> — możesz żądać poprawienia nieprawidłowych danych,</li>
-    <li><strong>Prawo do usunięcia</strong> — możesz zażądać usunięcia swoich danych („prawo do bycia zapomnianym"),</li>
-    <li><strong>Prawo do ograniczenia przetwarzania</strong> — możesz zażądać ograniczenia przetwarzania Twoich danych,</li>
-    <li><strong>Prawo do przenoszenia danych</strong> — możesz otrzymać swoje dane w ustrukturyzowanym formacie,</li>
-    <li><strong>Prawo do cofnięcia zgody</strong> — możesz w dowolnym momencie cofnąć udzieloną zgodę bez wpływu na zgodność z prawem przetwarzania dokonanego przed jej cofnięciem.</li>
+    <li><strong>Prawo dostępu</strong> - możesz zażądać informacji o tym, jakie dane przechowujemy,</li>
+    <li><strong>Prawo do sprostowania</strong> - możesz żądać poprawienia nieprawidłowych danych,</li>
+    <li><strong>Prawo do usunięcia</strong> - możesz zażądać usunięcia swoich danych („prawo do bycia zapomnianym"),</li>
+    <li><strong>Prawo do ograniczenia przetwarzania</strong> - możesz zażądać ograniczenia przetwarzania Twoich danych,</li>
+    <li><strong>Prawo do przenoszenia danych</strong> - możesz otrzymać swoje dane w ustrukturyzowanym formacie,</li>
+    <li><strong>Prawo do cofnięcia zgody</strong> - możesz w dowolnym momencie cofnąć udzieloną zgodę bez wpływu na zgodność z prawem przetwarzania dokonanego przed jej cofnięciem.</li>
   </ul>
   <p>Aby skorzystać z powyższych praw, skontaktuj się mailowo: <a href="mailto:kontakt@tylkonadeser.pl">kontakt@tylkonadeser.pl</a>.</p>
-  <p>Przysługuje Ci również prawo wniesienia skargi do organu nadzorczego — <strong>Prezesa Urzędu Ochrony Danych Osobowych (UODO)</strong>, ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>.</p>
+  <p>Przysługuje Ci również prawo wniesienia skargi do organu nadzorczego - <strong>Prezesa Urzędu Ochrony Danych Osobowych (UODO)</strong>, ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl" target="_blank" rel="noopener">uodo.gov.pl</a>.</p>
 
   <h2>7. Pliki cookies</h2>
   <p>Strona <strong>www.tylkonadeser.pl</strong> korzysta z plików cookies wyłącznie po uzyskaniu Twojej zgody. Używamy następujących kategorii cookies:</p>
   <ul>
-    <li><strong>Niezbędne</strong> — pliki sesyjne operatora formularza (FormSubmit.co) niezbędne do działania formularza kontaktowego. Nie wymagają zgody.</li>
-    <li><strong>Analityczne</strong> — pliki Google Analytics (GA4), aktywowane wyłącznie po wyrażeniu zgody. Zbierają anonimowe dane o ruchu (liczba odwiedzin, źródła, czas na stronie). Nie identyfikują Cię osobiście.</li>
+    <li><strong>Niezbędne</strong> - pliki sesyjne operatora formularza (FormSubmit.co) niezbędne do działania formularza kontaktowego. Nie wymagają zgody.</li>
+    <li><strong>Analityczne</strong> - pliki Google Analytics (GA4), aktywowane wyłącznie po wyrażeniu zgody. Zbierają anonimowe dane o ruchu (liczba odwiedzin, źródła, czas na stronie). Nie identyfikują Cię osobiście.</li>
   </ul>
-  <p>Możesz zarządzać zgodą w dowolnym momencie, czyszcząc dane localStorage w ustawieniach przeglądarki lub kontaktując się z nami. Możesz też zablokować cookies w ustawieniach przeglądarki — nie wpłynie to na działanie strony.</p>
+  <p>Możesz zarządzać zgodą w dowolnym momencie, czyszcząc dane localStorage w ustawieniach przeglądarki lub kontaktując się z nami. Możesz też zablokować cookies w ustawieniach przeglądarki - nie wpłynie to na działanie strony.</p>
 
   <h2>8. Bezpieczeństwo danych</h2>
   <p>Stosujemy odpowiednie środki techniczne i organizacyjne w celu ochrony Twoich danych osobowych przed nieuprawnionym dostępem, utratą lub zniszczeniem. Komunikacja odbywa się za pośrednictwem szyfrowanego połączenia HTTPS.</p>
