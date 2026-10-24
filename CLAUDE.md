@@ -58,13 +58,14 @@ Treści strony są po polsku. Z właścicielem repo rozmawiamy po polsku.
 - Instagram: zostaje Behold.so.
 - Etap 0 i 1 robimy w obecnym HTML-u. Przed Etapem 2 przygotować propozycję migracji do Astro (do decyzji właściciela).
 - Search Console i powiązanie z GA4 właściciel konfiguruje sam.
+- **Dane biznesowe** są w `content/dane.json`. Lokalny skrypt Node (`npm run dane`, bez zależności) wstawia je do HTML między znaczniki `<!-- dane:NAZWA -->…<!-- /dane:NAZWA -->`, a wynik się commituje. Nie wczytywać JSON-a w przeglądarce (SEO). Treści między znacznikami nie edytować ręcznie.
 
 ## Plan (postęp)
 
 ### Krok 0: porządek
 - [x] Commit zaległych zmian
 - [x] `CLAUDE.md`
-- [ ] `content/dane.json` z placeholderami
+- [x] `content/dane.json` z placeholderami
 
 ### Etap 0: pomiar
 - [ ] Wspólna funkcja śledzenia, działająca tylko po zgodzie

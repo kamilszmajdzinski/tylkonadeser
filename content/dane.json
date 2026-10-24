@@ -1,0 +1,112 @@
+{
+  "_info": "Jedno źródło danych biznesowych strony. Wartości oznaczone _todo to placeholdery – TODO: uzupełnić z Julią.",
+
+  "kontakt": {
+    "nazwa": "Tylko na Deser",
+    "wlascicielka": "Julia Polak",
+    "telefon": "+48 669 591 519",
+    "telefonLink": "tel:+48669591519",
+    "whatsapp": "https://wa.me/48669591519",
+    "email": "kontakt@tylkonadeser.pl",
+    "instagram": "https://www.instagram.com/tylkonadeser",
+    "miasto": "Poznań",
+    "obszar": "Poznań i okolice",
+    "_todo": "Potwierdzić obszar dostawy (które miejscowości). Dodać link do Facebooka i wizytówki Google, jeśli są.",
+    "facebook": "",
+    "wizytowkaGoogle": ""
+  },
+
+  "zaufanie": {
+    "_todo": "TODO: uzupełnić z Julią – realna ocena i liczba opinii z Google, liczba zrealizowanych tortów.",
+    "sanepid": "Pracownia zatwierdzona przez Sanepid",
+    "ocenaGoogle": "5,0",
+    "liczbaOpiniiGoogle": 30,
+    "zrealizowaneTorty": "300+"
+  },
+
+  "oferta": {
+    "_todo": "TODO: uzupełnić z Julią – ceny „od” dla każdej kategorii i jednostka (za kg, za sztukę, za osobę).",
+    "kategorie": [
+      { "id": "torty-urodzinowe", "nazwa": "Torty urodzinowe", "cenaOd": 180, "jednostka": "tort" },
+      { "id": "torty-komunijne", "nazwa": "Torty komunijne", "cenaOd": 250, "jednostka": "tort" },
+      { "id": "torty-weselne", "nazwa": "Torty weselne", "cenaOd": 600, "jednostka": "tort" },
+      { "id": "makaroniki", "nazwa": "Makaroniki", "cenaOd": 6, "jednostka": "szt." },
+      { "id": "serniki", "nazwa": "Serniki", "cenaOd": 120, "jednostka": "szt." },
+      { "id": "slodki-stol", "nazwa": "Słodkie stoły", "cenaOd": 25, "jednostka": "osoba" },
+      { "id": "ciasta-tarty", "nazwa": "Ciasta i tarty", "cenaOd": 100, "jednostka": "szt." },
+      { "id": "specjalne", "nazwa": "Zamówienia specjalne", "cenaOd": null, "jednostka": "wycena indywidualna" }
+    ]
+  },
+
+  "porcje": {
+    "_todo": "TODO: uzupełnić z Julią – realne wagi i liczba porcji.",
+    "opis": "Porcja deserowa to kawałek podawany po obiedzie. Porcja obiadowa (samodzielny deser) jest większa.",
+    "tabela": [
+      { "waga": "1,5 kg", "osobyDeser": 12, "osobyObiad": 8 },
+      { "waga": "2 kg", "osobyDeser": 16, "osobyObiad": 10 },
+      { "waga": "3 kg", "osobyDeser": 24, "osobyObiad": 15 },
+      { "waga": "4 kg", "osobyDeser": 32, "osobyObiad": 20 },
+      { "waga": "5 kg", "osobyDeser": 40, "osobyObiad": 25 }
+    ]
+  },
+
+  "smaki": {
+    "_todo": "TODO: uzupełnić z Julią – faktyczna lista nadzień i kremów.",
+    "nadzienia": [
+      { "nazwa": "Malina", "opis": "Świeże maliny z lekką kwaskowością" },
+      { "nazwa": "Słony karmel", "opis": "Domowy karmel z nutą soli" },
+      { "nazwa": "Wiśnia", "opis": "Wiśnie w delikatnej galaretce" },
+      { "nazwa": "Mango i marakuja", "opis": "Tropikalne, orzeźwiające połączenie" }
+    ],
+    "kremy": [
+      { "nazwa": "Mascarpone z wanilią", "opis": "Klasyczny, lekki krem" },
+      { "nazwa": "Czekolada", "opis": "Ganache z belgijskiej czekolady" },
+      { "nazwa": "Pistacja", "opis": "Krem z prawdziwą pastą pistacjową" },
+      { "nazwa": "Biała czekolada", "opis": "Delikatny, kremowy smak" }
+    ]
+  },
+
+  "zasady": {
+    "_todo": "TODO: uzupełnić z Julią – wszystkie terminy, kwoty i warunki.",
+    "wyprzedzenie": "Torty okolicznościowe najlepiej zamawiać z 2–3-tygodniowym wyprzedzeniem, torty weselne i słodkie stoły – z 2–3-miesięcznym.",
+    "zadatek": "Rezerwację terminu potwierdza zadatek w wysokości 30% wartości zamówienia.",
+    "odbior": "Odbiór osobisty w pracowni w Poznaniu w ustalonej godzinie.",
+    "dostawa": "Dostawa na terenie Poznania – 30 zł, w okolicach Poznania – wycena indywidualna.",
+    "przechowywanie": "Tort przechowuj w lodówce i wyjmij na ok. 30 minut przed podaniem.",
+    "alergeny": "Wypieki mogą zawierać gluten, jaja, mleko, orzechy i soję. Każdy skład podam na życzenie."
+  },
+
+  "kroki": [
+    { "tytul": "Zapytanie", "opis": "Napisz lub zadzwoń – podaj datę, okazję i liczbę gości." },
+    { "tytul": "Projekt i wycena", "opis": "Ustalamy smak i wygląd, a ja przygotowuję wycenę." },
+    { "tytul": "Zadatek i odbiór", "opis": "Zadatek rezerwuje termin. W dniu wydarzenia odbierasz gotowy deser." }
+  ],
+
+  "opinie": {
+    "_todo": "TODO: uzupełnić z Julią – prawdziwe opinie (za zgodą klientów) i zdjęcia tortów. Pole zdjecie: ścieżka do pliku.",
+    "lista": [
+      { "autor": "Marta W.", "okazja": "Tort urodzinowy", "ocena": 5, "tekst": "Tort urodzinowy dla mojej córki był absolutnie piękny i przepyszny. Julia spełniła każde nasze życzenie do perfekcji!", "zdjecie": "" },
+      { "autor": "Kasia i Tomek", "okazja": "Wesele", "ocena": 5, "tekst": "Makaroniki na wesele zachwyciły wszystkich gości. Delikatne, piękne i roztapiające się w ustach. Polecam z całego serca!", "zdjecie": "" },
+      { "autor": "Aneta B.", "okazja": "Słodki stół", "ocena": 5, "tekst": "Profesjonalizm, terminowość i niesamowity smak. Słodki stół był hitem całego przyjęcia.", "zdjecie": "" },
+      { "autor": "Paulina K.", "okazja": "Komunia", "ocena": 5, "tekst": "Tort komunijny wyglądał dokładnie tak, jak sobie wymarzyliśmy, a smakował jeszcze lepiej.", "zdjecie": "" },
+      { "autor": "Michał S.", "okazja": "Event firmowy", "ocena": 5, "tekst": "Zamówienie dla całego zespołu dotarło na czas i pięknie zapakowane. Na pewno wrócimy.", "zdjecie": "" },
+      { "autor": "Ola i Bartek", "okazja": "Chrzciny", "ocena": 5, "tekst": "Świetny kontakt od pierwszej wiadomości, a tort zniknął w kilka minut.", "zdjecie": "" }
+    ]
+  },
+
+  "faq": {
+    "_todo": "TODO: uzupełnić z Julią – odpowiedzi muszą być zgodne z faktycznymi zasadami (patrz sekcja zasady).",
+    "lista": [
+      { "pytanie": "Z jakim wyprzedzeniem trzeba zamówić tort?", "odpowiedz": "Torty okolicznościowe najlepiej zamawiać 2–3 tygodnie wcześniej, torty weselne i słodkie stoły 2–3 miesiące wcześniej. W sezonie komunijnym i weselnym terminy szybko się kończą." },
+      { "pytanie": "Czy trzeba wpłacić zadatek?", "odpowiedz": "Tak. Termin rezerwuje zadatek w wysokości 30% wartości zamówienia, a resztę płacisz przy odbiorze." },
+      { "pytanie": "Jak dobrać wielkość tortu do liczby gości?", "odpowiedz": "Przyjmuje się ok. 120–150 g tortu na osobę przy porcji deserowej. Dokładną wagę dobierzemy razem przy wycenie." },
+      { "pytanie": "Czy dowozisz torty?", "odpowiedz": "Tak, dowożę na terenie Poznania i okolic. Koszt zależy od odległości. Możliwy jest też odbiór osobisty." },
+      { "pytanie": "Czy przygotujesz tort bez glutenu lub laktozy?", "odpowiedz": "Wybrane smaki mogę przygotować w wersji bez laktozy lub glutenu. Pracownia nie jest jednak wolna od alergenów, więc przy poważnych alergiach napisz przed zamówieniem." },
+      { "pytanie": "Jak przechowywać tort?", "odpowiedz": "W lodówce, w temperaturze 2–6°C. Wyjmij go ok. 30 minut przed podaniem i zjedz w ciągu 2–3 dni." },
+      { "pytanie": "Jak bezpiecznie przewieźć tort?", "odpowiedz": "Na płaskiej powierzchni w samochodzie, np. w bagażniku lub na podłodze, w chłodnym aucie i bez gwałtownego hamowania." },
+      { "pytanie": "Czy mogę zmienić zamówienie po jego potwierdzeniu?", "odpowiedz": "Tak, zmiany smaku lub dekoracji są możliwe do 7 dni przed terminem, o ile nie wymagają innych składników." },
+      { "pytanie": "Jak mogę zapłacić?", "odpowiedz": "Przelewem, BLIK-iem lub gotówką przy odbiorze." },
+      { "pytanie": "Czy można spróbować smaków przed zamówieniem?", "odpowiedz": "Przy tortach weselnych i słodkich stołach organizuję degustację smaków. Szczegóły ustalimy indywidualnie." }
+    ]
+  }
+}
