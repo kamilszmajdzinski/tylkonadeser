@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nie znaleziono strony – Tylko na Deser</title>
+<meta name="description" content="Ta strona nie istnieje. Wróć na stronę główną Tylko na Deser.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#E16850">
+<link rel="icon" type="image/png" href="/uploads/logo_na_deser_use_web_emty_bg-04.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary:   #E16850;
+  --secondary: #E69A6F;
+  --accent:    #D888AF;
+  --tertiary:  #ECE1D0;
+  --bg:        #F5ECE1;
+  --light:     #FBF7F2;
+  --dark:      #3A2218;
+  --muted:     #9A7060;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Montserrat',sans-serif; background:var(--light); color:var(--dark); font-weight:300;
+  min-height:100vh; display:flex; flex-direction:column;
+}
+
+/* ─── NOT FOUND ─── */
+.thanks {
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:64px 24px; position:relative; overflow:hidden;
+}
+.thanks::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 55% at 10% 15%, rgba(216,136,175,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 88% 80%, rgba(230,154,111,0.11) 0%, transparent 65%);
+}
+.thanks > * { position:relative; }
+.thanks-logo {
+  display:block; width:min(200px,50vw); aspect-ratio:1 / 1.15; margin-bottom:36px;
+  background-color:var(--primary);
+  -webkit-mask:url('/uploads/webp/logo_na_deser_use_web_emty_bg-01.webp') center / contain no-repeat;
+  mask:url('/uploads/webp/logo_na_deser_use_web_emty_bg-01.webp') center / contain no-repeat;
+}
+.eyebrow {
+  display:block; font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
+  font-weight:600; color:var(--accent); margin-bottom:16px;
+}
+h1 {
+  font-family:'Playfair Display',serif; font-size:clamp(32px,6vw,48px); font-weight:500;
+  line-height:1.15; margin-bottom:20px;
+}
+h1 em { font-style:italic; color:var(--primary); }
+.lead { font-size:15px; line-height:1.9; color:var(--muted); max-width:460px; margin-bottom:12px; }
+.lead strong { color:var(--dark); font-weight:500; }
+.btns { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:32px; }
+.pill-btn {
+  display:inline-block; text-decoration:none;
+  font-size:11px; letter-spacing:0.2em; text-transform:uppercase; font-weight:600;
+  padding:14px 34px; border-radius:100px; transition:all .25s;
+}
+.pill-primary { background:var(--primary); color:white; box-shadow:0 4px 20px rgba(225,104,80,0.28); }
+.pill-primary:hover { background:var(--dark); transform:translateY(-2px); }
+.pill-ghost { border:1.5px solid var(--primary); color:var(--primary); }
+.pill-ghost:hover { background:var(--primary); color:white; }
+.pill-btn:focus-visible { outline:2px solid var(--primary); outline-offset:4px; }
+
+/* ─── FOOTER ─── */
+footer { background:var(--dark); padding:28px 24px; text-align:center; }
+.footer-copy { font-size:11px; color:rgba(255,255,255,0.3); letter-spacing:0.06em; }
+.footer-copy a { color:rgba(255,255,255,0.45); text-decoration:none; }
+.footer-copy a:hover { color:var(--secondary); }
+</style>
+</head>
+<body>
+
+<main class="thanks">
+  <a href="/" class="thanks-logo" aria-label="Tylko na Deser – strona główna"></a>
+  <span class="eyebrow">Błąd 404</span>
+  <h1>Tej strony <em>tu nie ma</em></h1>
+  <p class="lead">Adres mógł się zmienić albo zawiera literówkę. Zajrzyj na stronę główną – tam znajdziesz ofertę, galerię i formularz zamówienia.</p>
+  <div class="btns">
+    <a href="/" class="pill-btn pill-primary">Strona główna</a>
+    <a href="/#kontakt" class="pill-btn pill-ghost">Zapytaj o termin</a>
+  </div>
+</main>
+
+<footer>
+  <p class="footer-copy">© <span id="footerYear"></span> Tylko na Deser &nbsp;·&nbsp; <a href="/">Strona główna</a> &nbsp;·&nbsp; <a href="/polityka-prywatnosci.html">Polityka Prywatności</a></p>
+</footer>
+
+<script>
+document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+(function() {
+  // No banner here: GA loads only if the user already accepted cookies on the main page
+  const KEY = 'tnd_consent';
+  if (localStorage.getItem(KEY) !== 'accepted') return;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-9B9Z6LRLRN');
+  const s = document.createElement('script');
+  s.async = true;
+  s.src   = 'https://www.googletagmanager.com/gtag/js?id=G-9B9Z6LRLRN';
+  document.head.appendChild(s);
+
+  gtag('event', 'page_not_found', { page_location: location.href, page_referrer: document.referrer });
+})();
+</script>
+</body>
+</html>

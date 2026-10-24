@@ -26,10 +26,10 @@ Treści strony są po polsku. Z właścicielem repo rozmawiamy po polsku.
 **Analityka**
 - GA4 `G-9B9Z6LRLRN` przez `gtag.js`. Skrypt ładuje się dopiero po kliknięciu „Akceptuję wszystkie” (`localStorage.tnd_consent` = `accepted` / `declined`). To blokada skryptu, nie Consent Mode v2.
 - Kod GA i banera jest powielony w `index.html` i `polityka-prywatnosci.html`.
-- Brak własnych zdarzeń (`form_submit`, `click_phone`, `click_email`, `click_whatsapp`).
+- Zdarzenia własne wysyła `track()` (tylko po zgodzie): `click_phone`, `click_email`, `click_whatsapp` (`link_url`, `link_location`), `generate_lead` (`form_name`, `order_type`). Na `dziekujemy.html` i `404.html` GA ładuje się tylko przy wcześniejszej zgodzie, bez banera. `404.html` wysyła `page_not_found`.
 
 **Formularz**
-- FormSubmit AJAX: `https://formsubmit.co/ajax/tylkonadeser@gmail.com`. Walidacja własna w JS. Po wysłaniu jest komunikat w miejscu formularza, bez przekierowania.
+- FormSubmit AJAX: `https://formsubmit.co/ajax/tylkonadeser@gmail.com`. Walidacja własna w JS. Po wysłaniu następuje przekierowanie na `dziekujemy.html` (po `generate_lead`, maks. 1,2 s).
 - Pola: `name`, `email`, `phone` (wymagany jeden z dwóch), `order_type` (select), `message`, `consent`.
 
 **Instagram**
@@ -43,7 +43,7 @@ Treści strony są po polsku. Z właścicielem repo rozmawiamy po polsku.
 - Kolejność sekcji: Hero → O mnie → Oferta (6 kafelków bez cen) → Galeria (17 zdjęć) → [Opinie: zakomentowane] → Instagram → Kontakt.
 - `sitemap.xml` zawiera adresy z kotwicami (`/#oferta` itd.) i `lastmod` 2026-05-11.
 - `https://tylkonadeser.pl` zwraca 200 bez przekierowania na `www` (duplikat; trzeba to ustawić w Cloudflare). `http://` → `https://` działa.
-- Nieistniejące adresy (np. `/dziekujemy`) zwracają 200, bo nie ma `404.html` (soft 404).
+- `404.html` w katalogu głównym, ze ścieżkami bezwzględnymi (Pages zwraca ją z kodem 404 dla nieistniejących adresów).
 
 **Zdjęcia**
 - Galeria: `<picture>` z WebP i fallbackiem JPEG, `loading="lazy"`, `width`/`height` (wszędzie wpisane 1350×1800). Brak `srcset`, nazwy plików to UUID, alty są ogólne. Pojedyncze WebP ważą do ~460 KB.
@@ -68,11 +68,11 @@ Treści strony są po polsku. Z właścicielem repo rozmawiamy po polsku.
 - [x] `content/dane.json` z placeholderami
 
 ### Etap 0: pomiar
-- [ ] Wspólna funkcja śledzenia, działająca tylko po zgodzie
-- [ ] Zdarzenia `click_phone`, `click_email`, `click_whatsapp`
-- [ ] Zdarzenie `form_submit`
-- [ ] `dziekujemy.html` (noindex, „odpowiem w ciągu 24 h”) i przekierowanie po wysłaniu formularza
-- [ ] `404.html`
+- [x] Wspólna funkcja śledzenia, działająca tylko po zgodzie
+- [x] Zdarzenia `click_phone`, `click_email`, `click_whatsapp`
+- [x] Zdarzenie wysłania formularza jako `generate_lead` (nie `form_submit`, żeby nie mieszać się z automatycznym zdarzeniem GA4)
+- [x] `dziekujemy.html` (noindex, „odpowiem w ciągu 24 h”) i przekierowanie po wysłaniu formularza
+- [x] `404.html`
 - [ ] Lista kroków dla właściciela: Search Console, konwersje GA4, przekierowanie bez-www → www w Cloudflare
 
 ### Etap 1: strona główna
