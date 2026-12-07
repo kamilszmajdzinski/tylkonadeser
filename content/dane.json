@@ -57,6 +57,21 @@
     "dekoracjeWycenianeIndywidualnie": ["personalizowane napisy", "dekoracje z masy cukrowej", "owoce i dodatki", "inne dekoracje na życzenie klienta"]
   },
 
+  "swieta": {
+    "_info": "Źródło: ulotka „Oferta świąteczna 2026” od Julii. Sezonowe – po 24.12 zdjąć sekcję #swieta ze strony głównej.",
+    "strona": "/swieta",
+    "zamowieniaDo": "2026-12-20",
+    "odbior": ["2026-12-23 14:00–16:00", "2026-12-24 08:00–10:00"],
+    "zadatek": "50% wartości zamówienia",
+    "produkty": [
+      { "nazwa": "Sernik waniliowy z solonym karmelem", "rozmiar": "średnica 26 cm", "cena": 220, "opis": "Kremowy sernik waniliowy na kruchym spodzie, wykończony solonym karmelem." },
+      { "nazwa": "Sernik baskijski z kremem pierniczkowym", "rozmiar": "średnica 26 cm", "cena": 250, "opis": "Kremowy sernik waniliowy z kremem na bazie belgijskiej czekolady mlecznej i pierniczków oraz żelem żurawinowo-pomarańczowym, na spodzie z ciasteczek Lotus." },
+      { "nazwa": "Piernik", "rozmiar": "25 × 5 cm", "cena": 180, "opis": "Wilgotne ciasto korzenne przełożone konfiturą żurawinową z nutą pomarańczy i ganachem z belgijskiej czekolady mlecznej, oblane czekoladową polewą z orzechami laskowymi." },
+      { "nazwa": "Tarta pierniczkowa", "rozmiar": "średnica 20 cm", "cena": 150, "opis": "Kruche ciasto sablé z dodatkiem kakao, żelka malinowo-żurawinowa, ganache z belgijskiej czekolady mlecznej oraz ganache pierniczkowy." },
+      { "nazwa": "Miodownik", "rozmiar": "średnica 20 cm", "cena": 230, "opis": "Aromatyczne blaty miodowe przełożone kremem na bazie kwaśnej śmietany i konfiturą żurawinową z nutą pomarańczy. Całość udekorowana okruszkami miodownika." }
+    ]
+  },
+
   "porcje": {
     "_todo": "TODO: uzupełnić z Julią – realne wagi i liczba porcji.",
     "opis": "Porcja deserowa to kawałek podawany po obiedzie. Porcja obiadowa (samodzielny deser) jest większa.",
