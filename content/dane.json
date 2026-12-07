@@ -38,6 +38,25 @@
     ]
   },
 
+  "bento": {
+    "_info": "Źródło: „Oferta BENTO CAKE 2026” (PDF od Julii). Dane potwierdzone, bez placeholderów.",
+    "strona": "/bento-cake-poznan",
+    "srednica": "Ø 12 cm",
+    "cena": 150,
+    "zestawZBabeczkami": { "nazwa": "Bento + 5 babeczek", "cena": 250, "opis": "Babeczki udekorowane w spójnym stylu z tortem, całość w dekoracyjnym pudełku prezentowym." },
+    "wCenie": ["świeczka", "prosty napis z kremu", "pudełko kartonowe", "jednorazowa łyżeczka", "wstążka", "papierowa torba"],
+    "opakowaniePrezentowe": "opcja dodatkowo płatna",
+    "smaki": [
+      "Biszkopt kakaowy / krem ciasteczkowy / coulis malinowe",
+      "Biszkopt maślany / krem pistacjowy / chrupka pistacjowa",
+      "Biszkopt kakaowy / krem z mlecznej czekolady / compote wiśniowe",
+      "Biszkopt red velvet / krem serniczkowy / compote truskawkowe",
+      "Biszkopt maślany / krem palone masło / coulis malinowe",
+      "Biszkopt maślany / krem kokosowy / compote mango-marakuja"
+    ],
+    "dekoracjeWycenianeIndywidualnie": ["personalizowane napisy", "dekoracje z masy cukrowej", "owoce i dodatki", "inne dekoracje na życzenie klienta"]
+  },
+
   "porcje": {
     "_todo": "TODO: uzupełnić z Julią – realne wagi i liczba porcji.",
     "opis": "Porcja deserowa to kawałek podawany po obiedzie. Porcja obiadowa (samodzielny deser) jest większa.",
