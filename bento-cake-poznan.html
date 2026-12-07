@@ -23,7 +23,6 @@
 <link rel="apple-touch-icon" href="/uploads/logo_na_deser_use_web_emty_bg-04.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/uploads/bento/bento-cake-trzy-torciki-1080.webp" imagesrcset="/uploads/bento/bento-cake-trzy-torciki-540.webp 540w, /uploads/bento/bento-cake-trzy-torciki-1080.webp 1080w" imagesizes="(min-width: 900px) 440px, 88vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Montserrat:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 :root {
@@ -38,8 +37,7 @@
 }
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { font-family:'Montserrat',sans-serif; background:var(--bg); color:var(--dark); font-weight:300; overflow-x:hidden; }
-img { display:block; max-width:100%; height:auto; }
+body { font-family:'Montserrat',sans-serif; background:var(--light); color:var(--dark); font-weight:300; }
 
 /* ─── NAV ─── */
 nav {
@@ -74,10 +72,10 @@ nav a:focus-visible { outline:2px solid var(--primary); outline-offset:4px; }
 /* ─── SHARED ─── */
 .eyebrow {
   display:block; font-size:10px; letter-spacing:0.3em; text-transform:uppercase;
-  font-weight:600; color:var(--accent); margin-bottom:14px;
+  font-weight:600; color:var(--accent); margin-bottom:16px;
 }
 .heading {
-  font-family:'Playfair Display',serif; font-size:clamp(28px,6vw,46px);
+  font-family:'Playfair Display',serif; font-size:clamp(30px,5vw,46px);
   font-weight:500; line-height:1.12; color:var(--dark);
 }
 .heading em { font-style:italic; color:var(--primary); }
@@ -85,134 +83,54 @@ nav a:focus-visible { outline:2px solid var(--primary); outline-offset:4px; }
 .pill-btn {
   display:inline-block; text-decoration:none; text-align:center;
   font-size:11px; letter-spacing:0.2em; text-transform:uppercase; font-weight:600;
-  padding:14px 30px; border-radius:100px; transition:all .25s;
+  padding:14px 34px; border-radius:100px; transition:all .25s;
 }
 .pill-primary { background:var(--primary); color:white; box-shadow:0 4px 20px rgba(225,104,80,0.28); }
 .pill-primary:hover { background:var(--dark); transform:translateY(-2px); }
 .pill-ghost { border:1.5px solid var(--primary); color:var(--primary); }
 .pill-ghost:hover { background:var(--primary); color:white; }
 .pill-btn:focus-visible { outline:2px solid var(--primary); outline-offset:4px; }
-.section { padding:64px 24px; }
-.section-inner { max-width:1100px; margin:0 auto; }
-.section-head { text-align:center; margin-bottom:40px; }
+.btns { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
 
-/* ─── HERO ─── */
-.b-hero { position:relative; overflow:hidden; isolation:isolate; padding:40px 24px 64px; }
-.b-hero-inner {
-  display:grid; gap:40px; align-items:center;
-  max-width:1100px; margin:0 auto;
+/* ─── HEADER ─── */
+.x-head { padding:48px 24px 40px; text-align:center; }
+.x-head h1 {
+  font-family:'Playfair Display',serif; font-size:clamp(34px,7vw,56px);
+  font-weight:500; line-height:1.1; margin-bottom:20px;
 }
-.b-hero::before {
-  content:''; position:absolute; inset:0; pointer-events:none; z-index:-1;
-  background:
-    radial-gradient(ellipse 60% 50% at 10% 20%, rgba(216,136,175,0.14) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 50% at 90% 80%, rgba(230,154,111,0.12) 0%, transparent 65%);
-}
-.b-hero h1 {
-  font-family:'Playfair Display',serif; font-size:clamp(34px,8vw,58px);
-  font-weight:500; line-height:1.08; margin-bottom:20px;
-}
-.b-hero h1 em { font-style:italic; color:var(--primary); }
-.b-price {
-  display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:26px 0 30px;
-}
-.b-price strong {
-  font-family:'Playfair Display',serif; font-size:40px; font-weight:500; color:var(--primary); line-height:1;
-}
-.b-price span { font-size:13px; color:var(--muted); letter-spacing:0.04em; }
-.b-btns { display:flex; gap:12px; flex-wrap:wrap; }
-.b-btns .pill-btn { flex:1 1 200px; }
-.b-hero-img {
-  width:100%; max-width:440px; margin:0 auto;
-  aspect-ratio:3 / 4; border-radius:200px 200px 48px 48px; overflow:hidden;
-  box-shadow:0 24px 64px rgba(58,34,24,0.12); background:var(--tertiary);
-}
-.b-hero-img img { width:100%; height:100%; object-fit:cover; }
+.x-head h1 em { font-style:italic; color:var(--primary); }
+.x-head .body { max-width:540px; margin:0 auto 32px; }
 
-/* ─── IN PRICE ─── */
-.b-included { background:var(--light); }
-.inc-grid {
-  list-style:none; display:grid; grid-template-columns:repeat(2,1fr); gap:12px;
-  max-width:760px; margin:0 auto;
+.facts {
+  max-width:900px; margin:0 auto; display:grid; gap:0;
+  border-top:1px solid rgba(58,34,24,0.12);
 }
-.inc-grid li {
-  background:var(--bg); border:1px solid rgba(225,104,80,0.08); border-radius:20px;
-  padding:18px 16px; font-size:13.5px; color:var(--dark); font-weight:400;
-  display:flex; align-items:center; gap:12px;
+.facts div { padding:20px 0; border-bottom:1px solid rgba(58,34,24,0.12); }
+.facts dt {
+  font-size:10px; letter-spacing:0.24em; text-transform:uppercase; font-weight:600;
+  color:var(--accent); margin-bottom:6px;
 }
-.inc-grid li::before {
-  content:''; flex:0 0 22px; height:22px; border-radius:50%;
-  background:rgba(216,136,175,0.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D888AF' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 13px no-repeat;
-}
-.b-note {
-  max-width:760px; margin:32px auto 0; text-align:center;
-}
-.b-note small { display:block; margin-top:10px; font-size:12px; font-style:italic; color:var(--muted); }
+.facts dd { font-family:'Playfair Display',serif; font-size:18px; line-height:1.5; color:var(--dark); }
 
-/* ─── FLAVOURS ─── */
-.flav-grid { list-style:none; display:grid; gap:14px; counter-reset:flav; }
-.flav {
-  counter-increment:flav;
-  background:var(--light); border-radius:28px; padding:26px 24px 24px;
-  border:1px solid rgba(225,104,80,0.08); box-shadow:0 4px 32px rgba(58,34,24,0.04);
-  display:grid; grid-template-columns:auto 1fr; gap:4px 18px; align-items:start;
-}
-.flav::before {
-  content:counter(flav);
-  grid-row:span 2;
-  width:44px; height:44px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-family:'Playfair Display',serif; font-style:italic; font-size:20px; color:var(--primary);
-  background:rgba(225,104,80,0.08);
-}
-.flav h3 { font-family:'Playfair Display',serif; font-size:19px; font-weight:500; line-height:1.3; }
-.flav p { font-size:13.5px; line-height:1.7; color:var(--muted); }
+/* ─── MENU ─── */
+.x-menu { background:var(--bg); padding:64px 24px; }
+.x-menu-head { text-align:center; margin-bottom:40px; }
+.menu { list-style:none; max-width:760px; margin:0 auto; }
+.menu li { padding:28px 0; border-bottom:1px solid rgba(58,34,24,0.12); }
+.menu li:first-child { border-top:1px solid rgba(58,34,24,0.12); }
+.menu-top { display:flex; justify-content:space-between; align-items:baseline; gap:20px; }
+.menu h3 { font-family:'Playfair Display',serif; font-size:21px; font-weight:500; line-height:1.3; }
+.menu-price { font-family:'Playfair Display',serif; font-size:21px; color:var(--primary); white-space:nowrap; }
+.menu p { font-size:14px; line-height:1.8; color:var(--muted); margin-top:8px; max-width:600px; }
+.menu-size { display:block; margin-top:8px; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; font-weight:500; color:var(--dark); }
 
-/* ─── SET ─── */
-.b-set { background:var(--light); }
-.set-card {
-  max-width:1100px; margin:0 auto;
-  background:var(--bg); border-radius:36px; overflow:hidden;
-  box-shadow:0 8px 48px rgba(58,34,24,0.07);
-  display:grid;
-}
-.set-img { aspect-ratio:4 / 3; background:var(--tertiary); }
-.set-img img { width:100%; height:100%; object-fit:cover; }
-.set-body { padding:36px 28px 40px; }
-.set-body .heading { margin-bottom:20px; }
-.set-body .body + .body { margin-top:14px; }
-.set-price {
-  margin:28px 0; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
-  padding-top:24px; border-top:1px solid rgba(225,104,80,0.14);
-}
-.set-price strong { font-family:'Playfair Display',serif; font-size:36px; font-weight:500; color:var(--primary); line-height:1; }
-.set-price span { font-size:13px; color:var(--muted); }
-
-/* ─── EXTRAS ─── */
-.extras {
-  max-width:760px; margin:0 auto; text-align:center;
-}
-.extras-list {
-  list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:24px;
-}
-.extras-list li {
-  font-size:12.5px; letter-spacing:0.04em; color:var(--dark); font-weight:400;
-  padding:10px 18px; border-radius:100px; background:var(--light);
-  border:1px solid rgba(216,136,175,0.3);
-}
-
-/* ─── GALLERY ─── */
-.b-gallery { background:var(--light); }
-.bg-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.bg-grid figure { border-radius:24px; overflow:hidden; background:var(--tertiary); aspect-ratio:3 / 4; }
-.bg-grid img { width:100%; height:100%; object-fit:cover; }
-
-/* ─── CTA ─── */
-.b-cta { text-align:center; padding:72px 24px 80px; }
-.b-cta .body { max-width:520px; margin:18px auto 30px; }
-.b-cta .b-btns { justify-content:center; max-width:620px; margin:0 auto; }
-.b-cta-tel { margin-top:22px; font-size:13px; color:var(--muted); }
-.b-cta-tel a { color:var(--primary); font-weight:500; text-decoration:none; }
+/* ─── HOW TO ORDER ─── */
+.x-order { padding:64px 24px 80px; text-align:center; }
+.x-order .body { max-width:560px; margin:18px auto 0; }
+.x-order .body + .body { margin-top:12px; }
+.x-order .body strong { color:var(--dark); font-weight:500; }
+.x-order .body a { color:var(--primary); text-decoration:none; font-weight:500; }
+.x-order .btns { margin-top:32px; }
 
 /* ─── FOOTER ─── */
 footer { background:var(--dark); padding:48px 24px; text-align:center; }
@@ -235,10 +153,7 @@ footer { background:var(--dark); padding:48px 24px; text-align:center; }
   transition:transform 0.45s cubic-bezier(0.16,1,0.3,1);
 }
 .cookie-banner.visible { transform:translateY(0); }
-.cookie-inner {
-  max-width:1100px; margin:0 auto;
-  display:flex; flex-direction:column; gap:14px;
-}
+.cookie-inner { max-width:1100px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
 .cookie-text p { font-size:13px; color:var(--muted); line-height:1.6; font-weight:300; }
 .cookie-text p.cookie-title { font-weight:600; color:var(--dark); font-size:13px; margin-bottom:3px; }
 .cookie-actions { display:flex; gap:10px; width:100%; }
@@ -253,13 +168,25 @@ footer { background:var(--dark); padding:48px 24px; text-align:center; }
 .cookie-decline { background:transparent; color:var(--muted); border:1.5px solid rgba(154,112,96,0.3); }
 .cookie-decline:hover { border-color:var(--primary); color:var(--primary); }
 
+/* ─── ZDJĘCIA ─── */
+.photos { max-width:1100px; margin:0 auto; padding:0 24px 56px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.photos img { display:block; width:100%; height:100%; aspect-ratio:3 / 4; object-fit:cover; border-radius:24px; background:var(--tertiary); }
+.photos img:first-child { grid-column:span 2; aspect-ratio:4 / 3; }
+
+/* ─── ZESTAW I DODATKI ─── */
+.x-set { padding:64px 24px; text-align:center; }
+.x-set .body { max-width:560px; margin:18px auto 0; }
+.set-price { font-family:'Playfair Display',serif; font-size:30px; color:var(--primary); margin:24px 0 26px; }
+.set-price small { display:block; margin-top:4px; font-family:'Montserrat',sans-serif; font-size:12px; color:var(--muted); }
+.extras { list-style:none; max-width:560px; margin:28px auto 0; text-align:left; border-top:1px solid rgba(58,34,24,0.12); }
+.extras li { padding:14px 0; border-bottom:1px solid rgba(58,34,24,0.12); font-size:14px; color:var(--dark); display:flex; justify-content:space-between; gap:16px; }
+.extras li span { color:var(--muted); font-size:12px; text-align:right; white-space:nowrap; }
+
 /* ─── TABLET / DESKTOP ─── */
-@media (min-width:640px) {
-  .inc-grid { grid-template-columns:repeat(3,1fr); }
-  .flav-grid { grid-template-columns:1fr 1fr; }
-  .bg-grid { grid-template-columns:repeat(3,1fr); gap:14px; }
-}
 @media (min-width:701px) {
+  .facts { grid-template-columns:repeat(3,1fr); }
+  .facts div { padding:24px 20px; }
+  .facts div + div { border-left:1px solid rgba(58,34,24,0.12); }
   .cookie-banner { padding:20px 52px; }
   .cookie-inner { flex-direction:row; align-items:center; justify-content:space-between; gap:28px; }
   .cookie-actions { width:auto; flex-shrink:0; }
@@ -269,18 +196,15 @@ footer { background:var(--dark); padding:48px 24px; text-align:center; }
   nav { padding:0 max(52px, calc((100% - 1160px) / 2)); height:74px; }
   .nav-logo { width:116px; }
   .nav-back { display:inline-block; }
-  .section { padding:110px 52px; }
-  .section-head { margin-bottom:60px; }
-  .b-hero { padding:72px 52px 110px; }
-  .b-hero-inner { grid-template-columns:1.1fr 0.9fr; gap:72px; }
-  .b-btns .pill-btn { flex:0 0 auto; }
-  .flav-grid { grid-template-columns:repeat(3,1fr); gap:20px; }
-  .flav { grid-template-columns:1fr; padding:36px 32px; }
-  .flav::before { grid-row:auto; margin-bottom:14px; }
-  .set-card { grid-template-columns:1fr 1fr; }
-  .set-img { aspect-ratio:auto; min-height:100%; }
-  .set-body { padding:64px 56px; align-self:center; }
-  .b-cta { padding:110px 52px 120px; }
+  .x-head { padding:100px 52px 64px; }
+  .photos { grid-template-columns:repeat(3,1fr); gap:16px; padding:0 52px 110px; }
+  .photos img:first-child { grid-column:auto; aspect-ratio:3 / 4; }
+  .x-set { padding:110px 52px; }
+  .x-menu { padding:110px 52px; }
+  .x-menu-head { margin-bottom:60px; }
+  .menu li { padding:34px 0; }
+  .menu h3, .menu-price { font-size:24px; }
+  .x-order { padding:110px 52px 120px; }
   footer { padding:56px 52px; }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -340,214 +264,112 @@ footer { background:var(--dark); padding:48px 24px; text-align:center; }
   </a>
   <div class="nav-right">
     <a href="/#oferta" class="nav-back">← Cała oferta</a>
-    <a href="/?zamowienie=bento#kontakt" class="nav-cta">Zamów bento</a>
+    <a href="/?zamowienie=bento#kontakt" class="nav-cta">Zamów</a>
   </div>
 </nav>
 
 <main>
 
-  <!-- HERO -->
-  <section class="b-hero" id="bento">
-    <div class="b-hero-inner">
-    <div>
-      <span class="eyebrow">Bento cake · Poznań</span>
-      <h1>Bento cake – <em>mały tort w pudełku</em></h1>
-      <p class="body">
-        Torcik o średnicy 12 cm z prostym napisem z kremu, zapakowany
-        w pudełko razem ze świeczką i łyżeczką. Na urodziny, na rocznicę
-        albo po prostu jako słodki prezent dla bliskiej osoby.
-      </p>
-      <p class="b-price"><strong>150 zł</strong><span>bento cake Ø 12 cm · 6 smaków do wyboru</span></p>
-      <div class="b-btns">
-        <a href="/?zamowienie=bento#kontakt" class="pill-btn pill-primary">Zamów bento</a>
-        <a href="https://wa.me/48669591519" class="pill-btn pill-ghost" target="_blank" rel="noopener">Napisz na WhatsApp</a>
+  <!-- NAGŁÓWEK -->
+  <section class="x-head" id="bento">
+    <span class="eyebrow">Bento cake · Poznań</span>
+    <h1>Mały tort <em>w pudełku</em></h1>
+    <p class="body">
+      Torcik Ø 12 cm z prostym napisem z kremu. Na urodziny, na rocznicę
+      albo jako słodki prezent dla bliskiej osoby.
+    </p>
+    <dl class="facts">
+      <div>
+        <dt>Bento cake</dt>
+        <dd>150 zł · Ø 12 cm</dd>
       </div>
-    </div>
-    <div class="b-hero-img">
-      <img
-        src="/uploads/bento/bento-cake-trzy-torciki-1080.webp"
-        srcset="/uploads/bento/bento-cake-trzy-torciki-540.webp 540w, /uploads/bento/bento-cake-trzy-torciki-1080.webp 1080w"
-        sizes="(min-width: 900px) 440px, 88vw"
-        alt="Trzy bento cake z góry: różowy z napisem 25!, kremowy w różowe serduszka i kremowy z napisem 31!"
-        width="1080" height="1440"
-        fetchpriority="high" decoding="async">
-    </div>
-    </div>
+      <div>
+        <dt>W cenie</dt>
+        <dd>świeczka, napis z kremu, pudełko, łyżeczka, wstążka i torba</dd>
+      </div>
+      <div>
+        <dt>Bento + 5 babeczek</dt>
+        <dd>250 zł · w pudełku prezentowym</dd>
+      </div>
+    </dl>
   </section>
 
-  <!-- W CENIE -->
-  <section class="section b-included" id="w-cenie">
-    <div class="section-head">
-      <span class="eyebrow">W cenie tortu</span>
-      <h2 class="heading">Wszystko, czego potrzeba <em>do świętowania</em></h2>
-    </div>
-    <ul class="inc-grid">
-      <li>Świeczka</li>
-      <li>Prosty napis z kremu</li>
-      <li>Pudełko kartonowe</li>
-      <li>Jednorazowa łyżeczka</li>
-      <li>Wstążka</li>
-      <li>Papierowa torba</li>
-    </ul>
-    <div class="b-note">
-      <p class="body">
-        Twój bento cake może stać się jeszcze bardziej wyjątkowym upominkiem.
-        Oprócz standardowego pudełka możesz wybrać eleganckie, dekoracyjne
-        opakowanie prezentowe, w którym tort będzie pięknie przygotowany
-        do wręczenia.
-      </p>
-      <small>Opakowanie prezentowe dostępne jako opcja dodatkowo płatna.</small>
-    </div>
-  </section>
+  <div class="photos">
+    <img src="/uploads/bento/bento-cake-serduszka-540.webp" srcset="/uploads/bento/bento-cake-serduszka-540.webp 540w, /uploads/bento/bento-cake-serduszka-1080.webp 1080w" sizes="(min-width: 900px) 340px, 90vw" alt="Kremowy bento cake w różowe serduszka w otwartym pudełku" width="1080" height="1440" fetchpriority="high" decoding="async">
+    <img src="/uploads/bento/bento-cake-urodziny-31-540.webp" srcset="/uploads/bento/bento-cake-urodziny-31-540.webp 540w, /uploads/bento/bento-cake-urodziny-31-1080.webp 1080w" sizes="(min-width: 900px) 340px, 45vw" alt="Kremowy bento cake z napisem 31! i zdjęciem jubilata w urodzinowej czapeczce" width="1080" height="1440" loading="lazy" decoding="async">
+    <img src="/uploads/bento/bento-cake-urodziny-25-540.webp" srcset="/uploads/bento/bento-cake-urodziny-25-540.webp 540w, /uploads/bento/bento-cake-urodziny-25-1080.webp 1080w" sizes="(min-width: 900px) 340px, 45vw" alt="Różowy bento cake z napisem 25! na urodziny" width="1080" height="1440" loading="lazy" decoding="async">
+  </div>
 
   <!-- SMAKI -->
-  <section class="section" id="smaki">
-    <div class="section-inner">
-      <div class="section-head">
-        <span class="eyebrow">Smaki</span>
-        <h2 class="heading">Wybierz <em>swój smak</em></h2>
-      </div>
-      <ol class="flav-grid">
-        <li class="flav">
-          <h3>Ciasteczkowy z maliną</h3>
-          <p>Biszkopt kakaowy, krem ciasteczkowy, coulis malinowe</p>
-        </li>
-        <li class="flav">
-          <h3>Pistacjowy</h3>
-          <p>Biszkopt maślany, krem pistacjowy, chrupka pistacjowa</p>
-        </li>
-        <li class="flav">
-          <h3>Czekolada i wiśnia</h3>
-          <p>Biszkopt kakaowy, krem z mlecznej czekolady, compote wiśniowe</p>
-        </li>
-        <li class="flav">
-          <h3>Red velvet z truskawką</h3>
-          <p>Biszkopt red velvet, krem serniczkowy, compote truskawkowe</p>
-        </li>
-        <li class="flav">
-          <h3>Palone masło z maliną</h3>
-          <p>Biszkopt maślany, krem palone masło, coulis malinowe</p>
-        </li>
-        <li class="flav">
-          <h3>Kokos, mango i marakuja</h3>
-          <p>Biszkopt maślany, krem kokosowy, compote mango-marakuja</p>
-        </li>
-      </ol>
+  <section class="x-menu" id="smaki">
+    <div class="x-menu-head">
+      <span class="eyebrow">Smaki</span>
+      <h2 class="heading">Wybierz <em>smak</em></h2>
     </div>
+    <ul class="menu">
+      <li>
+        <div class="menu-top"><h3>1. Ciasteczkowy z maliną</h3></div>
+        <p>Biszkopt kakaowy, krem ciasteczkowy, coulis malinowe</p>
+      </li>
+      <li>
+        <div class="menu-top"><h3>2. Pistacjowy</h3></div>
+        <p>Biszkopt maślany, krem pistacjowy, chrupka pistacjowa</p>
+      </li>
+      <li>
+        <div class="menu-top"><h3>3. Czekolada i wiśnia</h3></div>
+        <p>Biszkopt kakaowy, krem z mlecznej czekolady, compote wiśniowe</p>
+      </li>
+      <li>
+        <div class="menu-top"><h3>4. Red velvet z truskawką</h3></div>
+        <p>Biszkopt red velvet, krem serniczkowy, compote truskawkowe</p>
+      </li>
+      <li>
+        <div class="menu-top"><h3>5. Palone masło z maliną</h3></div>
+        <p>Biszkopt maślany, krem palone masło, coulis malinowe</p>
+      </li>
+      <li>
+        <div class="menu-top"><h3>6. Kokos, mango i marakuja</h3></div>
+        <p>Biszkopt maślany, krem kokosowy, compote mango-marakuja</p>
+      </li>
+    </ul>
   </section>
 
   <!-- ZESTAW -->
-  <section class="section b-set" id="zestaw">
-    <div class="set-card">
-      <div class="set-img">
-        <img
-          src="/uploads/bento/bento-cake-na-prezent-1080.webp"
-          srcset="/uploads/bento/bento-cake-na-prezent-540.webp 540w, /uploads/bento/bento-cake-na-prezent-1080.webp 1080w"
-          sizes="(min-width: 900px) 550px, 100vw"
-          alt="Bento cake z napisem 31! trzymany w otwartym pudełku"
-          width="1080" height="1440" loading="lazy" decoding="async">
-      </div>
-      <div class="set-body">
-        <span class="eyebrow">Zestaw na prezent</span>
-        <h2 class="heading">Bento <em>+ 5 babeczek</em></h2>
-        <p class="body">
-          A może sam torcik to za mało? Wybierz zestaw bento + 5 babeczek,
-          udekorowanych w spójnym stylu i dopasowanych do motywu tortu.
-        </p>
-        <p class="body">
-          Całość pakuję w eleganckie, dekoracyjne pudełko prezentowe, więc
-          zestaw jest nie tylko pysznym poczęstunkiem, ale też pięknym
-          upominkiem. Świetny na urodziny, wspólne świętowanie, spotkanie
-          z bliskimi albo po prostu na ochotę na coś słodkiego.
-        </p>
-        <p class="set-price"><strong>250 zł</strong><span>bento cake + 5 babeczek w pudełku prezentowym</span></p>
-        <a href="/?zamowienie=bento-zestaw#kontakt" class="pill-btn pill-primary">Zamów zestaw</a>
-      </div>
-    </div>
+  <section class="x-set" id="zestaw">
+    <span class="eyebrow">Na prezent</span>
+    <h2 class="heading">Bento <em>+ 5 babeczek</em></h2>
+    <p class="body">
+      Bento cake i pięć babeczek udekorowanych w spójnym stylu, dopasowanych
+      do motywu tortu. Całość pakuję w eleganckie, dekoracyjne pudełko
+      prezentowe. Na urodziny, wspólne świętowanie albo po prostu na ochotę
+      na coś słodkiego.
+    </p>
+    <p class="set-price">250 zł<small>bento cake + 5 babeczek w pudełku prezentowym</small></p>
+    <a href="/?zamowienie=bento-zestaw#kontakt" class="pill-btn pill-primary">Zamów zestaw</a>
+
+    <ul class="extras" id="dekoracje" aria-label="Dodatki">
+      <li>Opakowanie prezentowe do samego bento <span>dodatkowo płatne</span></li>
+      <li>Personalizowane napisy <span>wycena indywidualna</span></li>
+      <li>Dekoracje z masy cukrowej <span>wycena indywidualna</span></li>
+      <li>Owoce i dodatki <span>wycena indywidualna</span></li>
+      <li>Inne dekoracje na Twoje życzenie <span>wycena indywidualna</span></li>
+    </ul>
   </section>
 
-  <!-- DODATKI -->
-  <section class="section" id="dekoracje">
-    <div class="extras">
-      <span class="eyebrow">Dodatkowe dekoracje</span>
-      <h2 class="heading">Spersonalizuj <em>swoje bento</em></h2>
-      <p class="body" style="margin-top:18px">Dodatkowe dekoracje wyceniam indywidualnie.</p>
-      <ul class="extras-list">
-        <li>Personalizowane napisy</li>
-        <li>Dekoracje z masy cukrowej</li>
-        <li>Owoce i dodatki</li>
-        <li>Inne dekoracje na Twoje życzenie</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- GALERIA -->
-  <section class="section b-gallery" id="galeria">
-    <div class="section-inner">
-      <div class="section-head">
-        <span class="eyebrow">Galeria</span>
-        <h2 class="heading">Bento cake <em>z mojej pracowni</em></h2>
-      </div>
-      <div class="bg-grid">
-        <figure>
-          <img src="/uploads/bento/bento-cake-serduszka-540.webp"
-            srcset="/uploads/bento/bento-cake-serduszka-540.webp 540w, /uploads/bento/bento-cake-serduszka-1080.webp 1080w"
-            sizes="(min-width: 900px) 360px, (min-width: 640px) 31vw, 46vw"
-            alt="Kremowy bento cake w różowe serduszka w otwartym pudełku"
-            width="540" height="720" loading="lazy" decoding="async">
-        </figure>
-        <figure>
-          <img src="/uploads/bento/bento-cake-urodziny-25-540.webp"
-            srcset="/uploads/bento/bento-cake-urodziny-25-540.webp 540w, /uploads/bento/bento-cake-urodziny-25-1080.webp 1080w"
-            sizes="(min-width: 900px) 360px, (min-width: 640px) 31vw, 46vw"
-            alt="Różowy bento cake z napisem 25! na urodziny"
-            width="540" height="720" loading="lazy" decoding="async">
-        </figure>
-        <figure>
-          <img src="/uploads/bento/bento-cake-urodziny-31-540.webp"
-            srcset="/uploads/bento/bento-cake-urodziny-31-540.webp 540w, /uploads/bento/bento-cake-urodziny-31-1080.webp 1080w"
-            sizes="(min-width: 900px) 360px, (min-width: 640px) 31vw, 46vw"
-            alt="Bento cake z napisem 31! i zdjęciem jubilata w urodzinowej czapeczce"
-            width="540" height="720" loading="lazy" decoding="async">
-        </figure>
-        <figure>
-          <img src="/uploads/bento/bento-cake-w-pudelkach-540.webp"
-            srcset="/uploads/bento/bento-cake-w-pudelkach-540.webp 540w, /uploads/bento/bento-cake-w-pudelkach-1080.webp 1080w"
-            sizes="(min-width: 900px) 360px, (min-width: 640px) 31vw, 46vw"
-            alt="Trzy bento cake w otwartych pudełkach gotowe do odbioru"
-            width="540" height="720" loading="lazy" decoding="async">
-        </figure>
-        <figure>
-          <img src="/uploads/bento/bento-cake-trzy-torciki-540.webp"
-            srcset="/uploads/bento/bento-cake-trzy-torciki-540.webp 540w, /uploads/bento/bento-cake-trzy-torciki-1080.webp 1080w"
-            sizes="(min-width: 900px) 360px, (min-width: 640px) 31vw, 46vw"
-            alt="Trzy bento cake z różnymi dekoracjami widziane z góry"
-            width="540" height="720" loading="lazy" decoding="async">
-        </figure>
-        <figure>
-          <img src="/uploads/bento/bento-cake-na-prezent-540.webp"
-            srcset="/uploads/bento/bento-cake-na-prezent-540.webp 540w, /uploads/bento/bento-cake-na-prezent-1080.webp 1080w"
-            sizes="(min-width: 900px) 360px, (min-width: 640px) 31vw, 46vw"
-            alt="Bento cake w pudełku z bibułą, gotowy do wręczenia"
-            width="540" height="720" loading="lazy" decoding="async">
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="b-cta" id="zamow">
+  <!-- JAK ZAMÓWIĆ -->
+  <section class="x-order x-menu" id="zamow">
     <span class="eyebrow">Zamówienie</span>
     <h2 class="heading">Zamów <em>swoje bento</em></h2>
     <p class="body">
-      Napisz, na kiedy potrzebujesz torcika, jaki smak wybierasz i jaki
-      napis mam przygotować. Odpowiem z potwierdzeniem terminu.
+      Napisz, na kiedy potrzebujesz torcika, jaki smak wybierasz i jaki napis
+      mam przygotować. Możesz też zadzwonić pod
+      <a href="tel:+48669591519">669 591 519</a> albo napisać na
+      <a href="https://wa.me/48669591519" target="_blank" rel="noopener">WhatsAppie</a>.
     </p>
-    <div class="b-btns">
+    <div class="btns">
       <a href="/?zamowienie=bento#kontakt" class="pill-btn pill-primary">Wypełnij formularz</a>
       <a href="https://wa.me/48669591519" class="pill-btn pill-ghost" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-    <p class="b-cta-tel">lub zadzwoń: <a href="tel:+48669591519">+48 669 591 519</a></p>
   </section>
 
 </main>
@@ -556,7 +378,7 @@ footer { background:var(--dark); padding:48px 24px; text-align:center; }
   <ul class="footer-links">
     <li><a href="/#o-nas">O mnie</a></li>
     <li><a href="/#oferta">Oferta</a></li>
-    <li><a href="/#galeria">Galeria</a></li>
+    <li><a href="/swieta">Oferta świąteczna</a></li>
     <li><a href="/#kontakt">Kontakt</a></li>
     <li><a href="/polityka-prywatnosci.html">Polityka Prywatności</a></li>
   </ul>
